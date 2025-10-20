@@ -1,0 +1,70 @@
+:root {
+    --primary-color: #007bff;
+    --bg-light: #f8f9fa;
+    --text-light: #212529;
+    --bg-dark: #343a40;
+    --text-dark: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+body.dark {
+    --bg-light: #343a40;
+    --text-light: #f8f9fa;
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.dark .bg-light { background: var(--bg-dark) !important; }
+body.dark .card { background: var(--bg-dark); color: var(--text-dark); border-color: var(--primary-color); }
+body.dark .navbar { background: var(--bg-dark) !important; }
+body.dark .navbar-brand, .nav-link { color: var(--text-dark) !important; }
+body.dark i { color: var(--text-dark); }
+body.dark .text-dark { color: var(--text-light) !important; }
+
+.hero {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.hero-img { width: 200px; height: 200px; object-fit: cover; }
+
+.fadeInUp {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUpAnim 1.5s forwards;
+}
+
+@keyframes fadeInUpAnim {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.project-card:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+.project-card { border: 2px solid var(--primary-color); animation: heartbeat 3s infinite; }
+
+@keyframes heartbeat {
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.02);}
+}
+
+.experience-card { border: 2px solid var(--primary-color); }
+
+a { text-decoration: none; }
+a:hover { text-decoration: none; }
+
+@media (max-width: 768px){
+    .navbar-nav { text-align: center; }
+    .hero { height: 80vh; }
+}
